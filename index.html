@@ -1323,6 +1323,7 @@
        12. WIKIPEDIA-STYLE RICH PREVIEW TOOLTIPS
        ===================================================================== */
     .wiki-term {
+      display: inline !important;
       border-bottom: 1.5px dotted var(--brass);
       cursor: help;
       border-radius: 3px;
@@ -1662,7 +1663,7 @@
       direction: ltr;
     }
 
-    .diagram-node span {
+    .diagram-node > span {
       font-size: 0.81rem;
       color: var(--ink-secondary);
       line-height: 1.55;
@@ -1940,17 +1941,28 @@
 
     /* Classic RSA -> Shor -> PQC 3-Pillar Architecture Flow */
     .pqc-flow-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
       text-align: center;
-      padding-block: 0.85rem;
+      padding-block: 1.05rem;
       color: var(--ink-muted);
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 700;
+    }
+
+    .pqc-flow-divider .divider-arrow {
+      font-size: 1.5rem;
+      line-height: 1;
+      font-weight: 900;
+      color: var(--coral);
     }
 
     .pqc-flow-divider span {
       display: inline-block;
       color: var(--coral);
-      margin-inline: 0.35rem;
+      margin-inline: 0.15rem;
     }
 
     .pqc-spec-grid {
@@ -2042,7 +2054,112 @@
       border-bottom: 1px solid var(--border-subtle);
       font-size: 0.8rem;
       color: var(--ink-secondary);
-      line-height: 1.75;
+      line-height: 1.7;
+    }
+
+    .spec-uses-list {
+      list-style: none;
+      margin: 0.4rem 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .spec-uses-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.32rem 0.55rem;
+      border-radius: 7px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.79rem;
+    }
+
+    .spec-uses-list li::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--teal);
+      flex-shrink: 0;
+    }
+
+    /* 6-Step Migration Cards */
+    .migration-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .migration-step-card {
+      position: relative;
+      background: var(--surface-inset);
+      border: 1px solid var(--border-subtle);
+      border-top: 2.5px solid var(--brass);
+      border-radius: var(--radius-sm);
+      padding: 1.15rem 1.1rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      transition: transform 0.2s var(--ease-out-expo), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .migration-step-card:nth-child(even) {
+      border-top-color: var(--teal);
+    }
+
+    .migration-step-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--brass-line);
+      box-shadow: var(--shadow-card);
+    }
+
+    .migration-step-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--brass-bright);
+      background: var(--brass-soft);
+      border: 1px solid var(--brass-line);
+      border-radius: 6px;
+      padding: 0.12rem 0.5rem;
+      align-self: flex-start;
+      direction: ltr;
+    }
+
+    .migration-step-card:nth-child(even) .migration-step-num {
+      color: var(--teal);
+      background: var(--teal-soft);
+      border-color: var(--teal-line);
+    }
+
+    .migration-step-card strong {
+      font-size: 0.95rem;
+      color: var(--ink-primary);
+      line-height: 1.4;
+    }
+
+    .migration-step-card p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    @media (max-width: 960px) {
+      .migration-steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .migration-steps-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .spec-uses-label {
@@ -2229,7 +2346,7 @@
         </div>
 
         <h3 style="margin: 2rem 0 0.85rem; font-size: 1.15rem;">رایانه کلاسیک در برابر کوانتومی: مکمل، نه جایگزین</h3>
-        <div class="bento-3 reveal">
+        <div class="bento-2 reveal">
           <article class="card">
             <div class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
@@ -2248,122 +2365,76 @@
               واحد آن <code>qubit</code> است که از <strong>برهم‌نهی</strong> و <strong>درهم‌تنیدگی</strong> استفاده می‌کند؛ با تداخل موجیِ احتمال‌ها، مسیرهای غلط را حذف می‌کند و پاسخ درستِ مسائل ساختاردار (مثل یافتن تناوب در <code>Shor</code>) را بسیار سریع‌تر بیرون می‌کشد.
             </p>
           </article>
-          <article class="card" style="border-inline-start: 3px solid var(--brass);">
-            <div class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></svg>
-            </div>
-            <h3>چرا مکمل هم هستند؟</h3>
-            <p>
-              رایانه کوانتومی جایگزین لپ‌تاپ یا سرور بانک نمی‌شود. در عمل به‌عنوان یک <strong>شتاب‌دهنده تخصصی</strong> کنار ابررایانه‌های کلاسیک قرار می‌گیرد: کنترل، ذخیره‌سازی و سرویس‌دهی با کلاسیک؛ حل مسائل پیچیده (شبیه‌سازی مولکولی، بهینه‌سازی و شکستن قفل‌های قدیمی) با کوانتومی.
-            </p>
-          </article>
         </div>
 
-        <!-- 3 Quantum Pillars Visual Explanation -->
-        <div class="q-principles reveal">
-          <div class="q-principles-head">
-            <h3>رایانه کوانتومی دقیقاً از چه سه قابلیتی مزیت می‌گیرد؟</h3>
-            <p>پایه عملکرد <code>qubit</code> در الگوریتم‌هایی مانند <code>Shor</code>:</p>
-          </div>
-
-          <div class="q-row">
-            <div class="q-row-graphic" aria-hidden="true">
-              <svg viewBox="0 0 120 48" width="120" height="48">
-                <line x1="4" y1="43" x2="116" y2="43" stroke="var(--border-strong)" stroke-width="1.5"/>
-                <rect x="10" y="9" width="7" height="34" rx="2" fill="var(--teal)"/>
-                <rect x="23" y="9" width="7" height="34" rx="2" fill="var(--teal)"/>
-                <rect x="36" y="9" width="7" height="34" rx="2" fill="var(--teal)"/>
-                <rect x="49" y="9" width="7" height="34" rx="2" fill="var(--teal)"/>
-                <rect x="62" y="9" width="7" height="34" rx="2" fill="var(--teal)"/>
-                <rect x="75" y="9" width="7" height="34" rx="2" fill="var(--teal)"/>
-                <rect x="88" y="9" width="7" height="34" rx="2" fill="var(--teal)"/>
-                <rect x="101" y="9" width="7" height="34" rx="2" fill="var(--teal)"/>
-              </svg>
-            </div>
-            <div class="q-row-text">
-              <h4>برهم‌نهی (<span class="wiki-term" tabindex="0" data-wiki="superposition"><code>Superposition</code></span>)</h4>
-              <p>نمایش هم‌زمان دامنه‌های مربوط به تعداد زیادی ورودی در یک حالت کوانتومی واحد.</p>
-            </div>
-          </div>
-
-          <div class="q-row">
-            <div class="q-row-graphic" aria-hidden="true">
-              <svg viewBox="0 0 120 48" width="120" height="48" fill="none">
-                <path d="M 4 24 C 14 4, 26 4, 36 24 C 46 44, 58 44, 68 24 C 78 4, 90 4, 100 24 C 106 36, 112 38, 116 28" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"/>
-                <path d="M 4 36 C 14 36, 22 4, 32 4 C 42 4, 50 44, 60 44 C 70 44, 78 4, 88 4 C 98 4, 106 42, 116 40" stroke="var(--brass)" stroke-width="2.2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div class="q-row-text">
-              <h4>تداخل (<span class="wiki-term" tabindex="0" data-wiki="interference"><code>Interference</code></span>)</h4>
-              <p>دامنه‌های کوانتومی یکدیگر را تقویت یا تضعیف می‌کنند تا مسیرهای نادرست حذف و پاسخ‌های درست برجسته شوند.</p>
-            </div>
-          </div>
-
-          <div class="q-row">
-            <div class="q-row-graphic" aria-hidden="true">
-              <svg viewBox="0 0 120 48" width="120" height="48">
-                <line x1="4" y1="43" x2="116" y2="43" stroke="var(--border-strong)" stroke-width="1.5"/>
-                <rect x="8" y="6" width="6" height="37" rx="1.8" fill="var(--teal)"/>
-                <rect x="19" y="40" width="6" height="3" rx="1" fill="var(--ink-muted)" opacity="0.5"/>
-                <rect x="30" y="40" width="6" height="3" rx="1" fill="var(--ink-muted)" opacity="0.5"/>
-                <rect x="41" y="6" width="6" height="37" rx="1.8" fill="var(--teal)"/>
-                <rect x="52" y="40" width="6" height="3" rx="1" fill="var(--ink-muted)" opacity="0.5"/>
-                <rect x="63" y="40" width="6" height="3" rx="1" fill="var(--ink-muted)" opacity="0.5"/>
-                <rect x="74" y="6" width="6" height="37" rx="1.8" fill="var(--teal)"/>
-                <rect x="85" y="40" width="6" height="3" rx="1" fill="var(--ink-muted)" opacity="0.5"/>
-                <rect x="96" y="40" width="6" height="3" rx="1" fill="var(--ink-muted)" opacity="0.5"/>
-                <rect x="107" y="6" width="6" height="37" rx="1.8" fill="var(--teal)"/>
-              </svg>
-            </div>
-            <div class="q-row-text">
-              <h4>تبدیل فوریه کوانتومی (<code>Quantum Fourier Transform</code>)</h4>
-              <p>اطلاعات مربوط به تناوب را به قله‌هایی مشخص در توزیع احتمال اندازه‌گیری تبدیل می‌کند تا دوره تناوب (<code>r</code>) بیرون کشیده شود.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- RSA-OAEP vs RSA-PSS Split + 7^x mod 15 Table -->
-        <div class="diagram-panel reveal">
-          <h3>یک خانواده ریاضی (<code>RSA</code>)، دو طرح کاملاً مستقل</h3>
-          <div class="diagram-node accent-brass" style="max-width:340px; margin:0.75rem auto 0;">
-            <strong>RSA</strong>
-            <span>توان‌رسانی پیمانه‌ای با دو طرح امنیتی متفاوت</span>
-          </div>
-          <svg class="branch-svg" viewBox="0 0 600 32" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M300 0 V14 H150 V32 M300 14 H450 V32" fill="none" stroke="currentColor" stroke-width="1.5"/>
-          </svg>
-          <div class="bento-2">
-            <div class="diagram-node accent-teal">
-              <strong><span class="wiki-term" tabindex="0" data-wiki="rsa-oaep">RSA-OAEP</span></strong>
-              <span>رمزنگاری با کلید عمومی؛ رمزگشایی با کلید خصوصی</span>
-            </div>
-            <div class="diagram-node accent-teal">
-              <strong>RSA-PSS</strong>
-              <span>امضا با کلید خصوصی؛ اعتبارسنجی با کلید عمومی</span>
-            </div>
-          </div>
-          <div class="why-note"><strong>نکته مهم فنی:</strong> امضای دیجیتال «رمزنگاری با کلید خصوصی» نیست؛ طرح‌های امنیتی، پدینگ و اثبات امنیت رمزنگاری و امضا کاملاً از هم جدا هستند.</div>
-        </div>
-
-        <div class="diagram-panel reveal">
-          <h3>مثال عددی دوره تناوب در <code>Shor</code> (<code>N = 15</code> و <code>a = 7</code>)</h3>
-          <p class="diagram-panel-sub">محاسبه <code>f(x) = 7ˣ mod 15</code> برای یافتن دوره تناوب <code>r = 4</code>:</p>
-          <div class="data-table-wrap">
-            <table class="data-table" dir="ltr" style="min-width:480px;">
+        <!-- 3 Quantum Pillars Table-Like Layout -->
+        <div class="diagram-panel reveal" style="margin-top: 1.4rem;">
+          <h3>رایانه کوانتومی دقیقاً از چه سه قابلیتی مزیت می‌گیرد؟</h3>
+          <p class="diagram-panel-sub">پایه عملکرد <code>qubit</code> در الگوریتم‌هایی مانند <code>Shor</code> (روی حرف <code>r</code> نگه دارید تا مثال عددی <code>N = 15</code> نمایش داده شود):</p>
+          <div class="data-table-wrap" style="margin-top: 0.75rem;">
+            <table class="data-table">
               <thead>
-                <tr><th>x</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th><th class="num">7</th><th class="num">8</th></tr>
+                <tr>
+                  <th style="width: 22%;">قابلیت</th>
+                  <th style="width: 150px; text-align: center;">نمایش شماتیک</th>
+                  <th>نقش در الگوریتم <code>Shor</code></th>
+                </tr>
               </thead>
               <tbody>
-                <tr><td style="font-family:var(--font-mono); font-weight:700; color:var(--teal);">f(x)</td><td class="num">1</td><td class="num">7</td><td class="num">4</td><td class="num">13</td><td class="num" style="color:var(--brass-bright); font-weight:700;">1</td><td class="num">7</td><td class="num">4</td><td class="num">13</td><td class="num" style="color:var(--brass-bright); font-weight:700;">1</td></tr>
+                <tr>
+                  <td><strong>برهم‌نهی</strong><br><span class="wiki-term" tabindex="0" data-wiki="superposition"><code>Superposition</code></span></td>
+                  <td style="text-align: center;">
+                    <svg viewBox="0 0 120 40" width="120" height="40" aria-hidden="true" style="display:inline-block; vertical-align:middle;">
+                      <line x1="4" y1="36" x2="116" y2="36" stroke="var(--border-strong)" stroke-width="1.5"/>
+                      <rect x="10" y="7" width="7" height="29" rx="2" fill="var(--teal)"/>
+                      <rect x="23" y="7" width="7" height="29" rx="2" fill="var(--teal)"/>
+                      <rect x="36" y="7" width="7" height="29" rx="2" fill="var(--teal)"/>
+                      <rect x="49" y="7" width="7" height="29" rx="2" fill="var(--teal)"/>
+                      <rect x="62" y="7" width="7" height="29" rx="2" fill="var(--teal)"/>
+                      <rect x="75" y="7" width="7" height="29" rx="2" fill="var(--teal)"/>
+                      <rect x="88" y="7" width="7" height="29" rx="2" fill="var(--teal)"/>
+                      <rect x="101" y="7" width="7" height="29" rx="2" fill="var(--teal)"/>
+                    </svg>
+                  </td>
+                  <td>نمایش هم‌زمان دامنه‌های مربوط به تعداد زیادی ورودی در یک حالت کوانتومی واحد.</td>
+                </tr>
+                <tr>
+                  <td><strong>تداخل</strong><br><span class="wiki-term" tabindex="0" data-wiki="interference"><code>Interference</code></span></td>
+                  <td style="text-align: center;">
+                    <svg viewBox="0 0 120 40" width="120" height="40" fill="none" aria-hidden="true" style="display:inline-block; vertical-align:middle;">
+                      <path d="M 4 20 C 14 4, 26 4, 36 20 C 46 36, 58 36, 68 20 C 78 4, 90 4, 100 20 C 106 30, 112 31, 116 24" stroke="var(--teal)" stroke-width="2.1" stroke-linecap="round"/>
+                      <path d="M 4 30 C 14 30, 22 4, 32 4 C 42 4, 50 36, 60 36 C 70 36, 78 4, 88 4 C 98 4, 106 34, 116 32" stroke="var(--brass)" stroke-width="2.1" stroke-linecap="round"/>
+                    </svg>
+                  </td>
+                  <td>دامنه‌های کوانتومی یکدیگر را تقویت یا تضعیف می‌کنند تا مسیرهای نادرست حذف و پاسخ‌های درست برجسته شوند.</td>
+                </tr>
+                <tr>
+                  <td><strong>تبدیل فوریه کوانتومی</strong><br><span class="wiki-term" tabindex="0" data-wiki="qft"><code>QFT</code></span></td>
+                  <td style="text-align: center;">
+                    <svg viewBox="0 0 120 40" width="120" height="40" aria-hidden="true" style="display:inline-block; vertical-align:middle;">
+                      <line x1="4" y1="36" x2="116" y2="36" stroke="var(--border-strong)" stroke-width="1.5"/>
+                      <rect x="8" y="5" width="6" height="31" rx="1.8" fill="var(--teal)"/>
+                      <rect x="19" y="33" width="6" height="3" rx="1" fill="var(--ink-muted)" opacity="0.5"/>
+                      <rect x="30" y="33" width="6" height="3" rx="1" fill="var(--ink-muted)" opacity="0.5"/>
+                      <rect x="41" y="5" width="6" height="31" rx="1.8" fill="var(--teal)"/>
+                      <rect x="52" y="33" width="6" height="3" rx="1" fill="var(--ink-muted)" opacity="0.5"/>
+                      <rect x="63" y="33" width="6" height="3" rx="1" fill="var(--ink-muted)" opacity="0.5"/>
+                      <rect x="74" y="5" width="6" height="31" rx="1.8" fill="var(--teal)"/>
+                      <rect x="85" y="33" width="6" height="3" rx="1" fill="var(--ink-muted)" opacity="0.5"/>
+                      <rect x="96" y="33" width="6" height="3" rx="1" fill="var(--ink-muted)" opacity="0.5"/>
+                      <rect x="107" y="5" width="6" height="31" rx="1.8" fill="var(--teal)"/>
+                    </svg>
+                  </td>
+                  <td>اطلاعات مربوط به تناوب را به قله‌هایی مشخص در توزیع احتمال اندازه‌گیری تبدیل می‌کند تا دوره تناوب (<span class="wiki-term" tabindex="0" data-wiki="period-r"><code>r</code></span>) بیرون کشیده شود.</td>
+                </tr>
               </tbody>
             </table>
           </div>
-          <div class="why-note">پس از یافتن <code>r = 4</code> (زوج)، رایانه کلاسیک دو عامل اول را محاسبه می‌کند: <code>gcd(7² − 1, 15) = gcd(48, 15) = 3</code> و <code>gcd(7² + 1, 15) = gcd(50, 15) = 5</code>.</div>
         </div>
 
-        <!-- Classical vs Quantum Hardware Stack -->
+        <!-- Classical vs Quantum Algorithm Architecture -->
         <div class="diagram-panel reveal">
-          <h3>مقایسه پشته سخت‌افزاری کلاسیک و کوانتومی</h3>
+          <h3>معماری الگوریتم‌های کلاسیک و کوانتومی</h3>
           <div class="flow-compare-grid" style="margin-top:0.85rem;">
             <div class="flow-col gnfs">
               <div class="flow-col-title">Classical Stack</div>
@@ -2611,7 +2682,7 @@
           </div>
           <div class="why-note"><strong>چرا <code>RSA</code> هر دو قابلیت را دارد؟</strong> ساختار ریاضی <code>RSA</code> امکان انجام عملیات معکوس با دو کلید مرتبط را فراهم می‌کند؛ با استفاده از طرح‌های رمزنگاری و امضای متفاوت می‌توان از آن برای هر دو کاربرد استفاده کرد.</div>
 
-          <div class="pqc-flow-divider">↓ <span>تهدید الگوریتم <code>Shor</code> و مهاجرت به <code>PQC</code></span> ↓</div>
+          <div class="pqc-flow-divider"><span class="divider-arrow" aria-hidden="true">↓</span><span>تهدید الگوریتم <code>Shor</code> و مهاجرت به <code>PQC</code></span><span class="divider-arrow" aria-hidden="true">↓</span></div>
 
           <h3 style="text-align:center;">معماری رمزنگاری پساکوانتومی (<code>PQC</code>)</h3>
           <div class="diagram-node accent-teal" style="max-width:460px; margin:0.75rem auto 0;">
@@ -2632,13 +2703,14 @@
                 <div class="pqc-spec-alias">Kyber · FIPS 203</div>
                 <div class="pqc-spec-role">برقراری کلید</div>
               </div>
-              <div class="spec-kv"><span>مبنای ریاضی</span><strong>Module-LWE</strong></div>
-              <div class="spec-kv"><span>کلید عمومی</span><strong>1,184 B</strong></div>
-              <div class="spec-kv"><span>Ciphertext</span><strong>1,088 B</strong></div>
-              <div class="spec-kv"><span>امضا</span><strong>ندارد</strong></div>
               <div class="spec-uses">
                 <span class="spec-uses-label">کاربردها</span>
-                <code>TLS</code> · <code>JWE</code> · <code>VPN</code> · کانال امن
+                <ul class="spec-uses-list">
+                  <li><code>TLS</code> (اتصال امن وب)</li>
+                  <li><code>JWE</code> (رمزنگاری پیام)</li>
+                  <li><code>VPN</code> و <code>IPsec</code></li>
+                  <li>کانال‌های امن داخلی</li>
+                </ul>
               </div>
               <p class="spec-why">
                 <strong>چرا فقط برقراری کلید؟</strong>
@@ -2655,13 +2727,14 @@
                 <div class="pqc-spec-alias">Dilithium · FIPS 204</div>
                 <div class="pqc-spec-role">امضای عمومی</div>
               </div>
-              <div class="spec-kv"><span>مبنای ریاضی</span><strong>Module-LWE / SIS</strong></div>
-              <div class="spec-kv"><span>کلید عمومی</span><strong>1,952 B</strong></div>
-              <div class="spec-kv"><span>Ciphertext</span><strong>ندارد</strong></div>
-              <div class="spec-kv"><span>امضا</span><strong>3,309 B</strong></div>
               <div class="spec-uses">
                 <span class="spec-uses-label">کاربردها</span>
-                <code>PDF/PAdES</code> · <code>JWS/CMS</code> · چک و سفته · صدور گواهی
+                <ul class="spec-uses-list">
+                  <li><code>PDF / PAdES</code></li>
+                  <li><code>JWS / CMS</code></li>
+                  <li>چک، سفته و قرارداد</li>
+                  <li>صدور گواهی دیجیتال</li>
+                </ul>
               </div>
               <p class="spec-why">
                 <strong>چرا امضای روزمره؟</strong>
@@ -2678,13 +2751,14 @@
                 <div class="pqc-spec-alias">SPHINCS+ · FIPS 205</div>
                 <div class="pqc-spec-role">امضای محافظه‌کارانه</div>
               </div>
-              <div class="spec-kv"><span>مبنای ریاضی</span><strong>Hash Functions</strong></div>
-              <div class="spec-kv"><span>کلید عمومی</span><strong>32 B</strong></div>
-              <div class="spec-kv"><span>Ciphertext</span><strong>ندارد</strong></div>
-              <div class="spec-kv"><span>امضا</span><strong>7,856 B</strong></div>
               <div class="spec-uses">
                 <span class="spec-uses-label">کاربردها</span>
-                <code>Root CA</code> · <code>Firmware</code> · امضای بلندمدت · اسناد آرشیوی
+                <ul class="spec-uses-list">
+                  <li><code>Root CA</code></li>
+                  <li>امضای <code>Firmware</code></li>
+                  <li>مهر زمانی آرشیوی (<code>TSA</code>)</li>
+                  <li>اسناد بلندمدت و ماندگار</li>
+                </ul>
               </div>
               <p class="spec-why">
                 <strong>چرا امضاهای خاص؟</strong>
@@ -2692,7 +2766,6 @@
               </p>
             </div>
           </div>
-          <p class="diagram-panel-sub" style="margin:0.8rem 0 0; text-align:center;">پارامترهای مقایسه: <code>ML-KEM-768</code>، <code>ML-DSA-65</code> و <code>SLH-DSA-128s</code>.</p>
         </div>
 
         <h3 style="margin: 0 0 0.85rem; font-size: 1.15rem;">۴ خانواده اصلی ریاضی در <code>PQC</code></h3>
@@ -3303,13 +3376,37 @@
 
         <div class="diagram-panel reveal" style="margin-top:1.4rem; margin-bottom:1.5rem;">
           <h3>۶ مرحله اجرایی مهاجرت سازمانی</h3>
-          <div class="bento-3" style="margin-top:0.85rem;">
-            <div class="diagram-node"><strong>۱. کشف دارایی (<code>CBOM</code>)</strong><span>شناسایی تمام الگوریتم‌ها، کلیدها، کتابخانه‌ها و داده‌های بلندمدت</span></div>
-            <div class="diagram-node"><strong>۲. جداسازی سیاست</strong><span>تفکیک <code>Policy</code> از قابلیت واقعی سخت‌افزار و پلتفرم</span></div>
-            <div class="diagram-node"><strong>۳. چابکی رمزنگاری</strong><span>انتزاع ارائه‌دهنده و حذف هاردکد الگوریتم و طول امضا</span></div>
-            <div class="diagram-node"><strong>۴. استقرار <code>Hybrid</code></strong><span>هم‌زیستی نسخه‌های قدیمی و جدید در دوره گذار</span></div>
-            <div class="diagram-node"><strong>۵. آزمون و بنچمارک</strong><span>تست مثبت/منفی، <code>Downgrade</code>، تأخیر و حافظه</span></div>
-            <div class="diagram-node"><strong>۶. انتشار مرحله‌ای</strong><span>کنترل با <code>Feature Flag</code>، قابلیت بازگشت و پایش بدون <code>PII</code></span></div>
+          <div class="migration-steps-grid">
+            <div class="migration-step-card">
+              <span class="migration-step-num">STEP 01</span>
+              <strong>کشف دارایی (<code>CBOM</code>)</strong>
+              <p>شناسایی تمام الگوریتم‌ها، کلیدها، کتابخانه‌ها و داده‌های بلندمدت سازمان.</p>
+            </div>
+            <div class="migration-step-card">
+              <span class="migration-step-num">STEP 02</span>
+              <strong>جداسازی سیاست</strong>
+              <p>تفکیک <code>Policy</code> رمزنگاری از قابلیت واقعی سخت‌افزار و پلتفرم.</p>
+            </div>
+            <div class="migration-step-card">
+              <span class="migration-step-num">STEP 03</span>
+              <strong>چابکی رمزنگاری</strong>
+              <p>انتزاع ارائه‌دهنده و حذف هاردکد الگوریتم، سایز کلید و طول امضا.</p>
+            </div>
+            <div class="migration-step-card">
+              <span class="migration-step-num">STEP 04</span>
+              <strong>استقرار <code>Hybrid</code></strong>
+              <p>هم‌زیستی نسخه‌های قدیمی و جدید در دوره گذار بدون قطع سرویس.</p>
+            </div>
+            <div class="migration-step-card">
+              <span class="migration-step-num">STEP 05</span>
+              <strong>آزمون و بنچمارک</strong>
+              <p>تست مثبت/منفی، جلوگیری از <code>Downgrade</code>، سنجش تأخیر و حافظه.</p>
+            </div>
+            <div class="migration-step-card">
+              <span class="migration-step-num">STEP 06</span>
+              <strong>انتشار مرحله‌ای</strong>
+              <p>کنترل با <code>Feature Flag</code>، قابلیت بازگشت امن و پایش بدون <code>PII</code>.</p>
+            </div>
           </div>
         </div>
 
@@ -3870,7 +3967,7 @@ N ≈ <span class="hl-brass">617 رقم دهدهی</span> (منتشرشده با
           title: 'TLS 1.3 (امنیت کانال وب و HTTPS)',
           tag: 'RFC 8446',
           html: `
-            <p class="wiki-note" style="margin-top:0;">پروتکل اصلی رمزنگاری ترافیک بین مرورگر/اپ و سرور. پیش از ارسال داده، دست‌تکانی (<code>Handshake</code>) انجام می‌شود:</p>
+            <p class="wiki-note" style="margin-top:0;">پروتکل اصلی رمزنگاری ترافیک بین مرورگر/اپ و سرور. پیش از ارسال داده، هندشیک (<code>Handshake</code>) انجام می‌شود:</p>
             <div class="wiki-svg-wrap">
               <svg viewBox="0 0 330 124" width="100%" height="auto" role="img" aria-label="جریان TLS 1.3 Handshake">
                 <rect x="10" y="8" width="84" height="22" rx="6" fill="var(--teal-soft)" stroke="var(--teal)"/>
@@ -4164,6 +4261,26 @@ Shor (کوانتومی): چندجمله‌ای <span class="hl-teal">O((log N)³
             <p class="wiki-note">هرچه تعداد ارقام <code>N</code> بیشتر شود، جست‌وجوی روابط عددی و حل ماتریس‌های عظیم در <code>GNFS</code> آن‌قدر پرهزینه می‌شود که شکستن <code>RSA-2048</code> عملاً از توان ابررایانه‌های امروزی خارج است.</p>
           `
         },
+        'period-r': {
+          title: 'دوره تناوب r در Shor (مثال N = 15 و a = 7)',
+          tag: 'f(x) = 7ˣ mod 15',
+          html: `
+            <p class="wiki-note" style="margin-top:0;">برای پیدا کردن دوره تناوب <code>r</code>، مقدار <code>f(x) = 7ˣ mod 15</code> بررسی می‌شود:</p>
+            <div class="data-table-wrap" style="margin:0.55rem 0;">
+              <table class="data-table" dir="ltr" style="min-width:100%; font-size:0.78rem;">
+                <thead>
+                  <tr><th>x</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th><th class="num">7</th><th class="num">8</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td style="font-family:var(--font-mono); font-weight:700; color:var(--teal);">f(x)</td><td class="num">1</td><td class="num">7</td><td class="num">4</td><td class="num">13</td><td class="num" style="color:var(--brass-bright); font-weight:700;">1</td><td class="num">7</td><td class="num">4</td><td class="num">13</td><td class="num" style="color:var(--brass-bright); font-weight:700;">1</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="wiki-note">دوره تناوب <strong><code>r = 4</code></strong> (زوج) است؛ سپس رایانه کلاسیک دو عامل اول را حساب می‌کند:</p>
+            <div class="wiki-math">gcd(7² − 1, 15) = gcd(48, 15) = <span class="hl-teal">3</span>
+gcd(7² + 1, 15) = gcd(50, 15) = <span class="hl-teal">5</span></div>
+          `
+        },
         qft: {
           title: 'QFT (تبدیل فوریه کوانتومی)',
           tag: 'Quantum Fourier Transform',
@@ -4206,7 +4323,7 @@ Shor (کوانتومی): چندجمله‌ای <span class="hl-teal">O((log N)³
           title: 'PQXDH (Signal)',
           tag: 'Post-Quantum Extended Diffie-Hellman',
           html: `
-            <p class="wiki-note" style="margin-top:0;">نسخه ارتقایافته پروتکل <code>X3DH</code> در پیام‌رسان <code>Signal</code> که یک کپسوله‌سازی کلید <code>ML-KEM-1024</code> را در کنار <code>X25519</code> به دست‌تکانی اولیه اضافه می‌کند.</p>
+            <p class="wiki-note" style="margin-top:0;">نسخه ارتقایافته پروتکل <code>X3DH</code> در پیام‌رسان <code>Signal</code> که یک کپسوله‌سازی کلید <code>ML-KEM-1024</code> را در کنار <code>X25519</code> به هندشیک اولیه اضافه می‌کند.</p>
             <p class="wiki-note">حتی اگر کلیدهای کلاسیک در آینده با رایانه کوانتومی شکسته شوند، نشست‌های ضبط‌شده امروز امن باقی می‌مانند.</p>
           `
         },
